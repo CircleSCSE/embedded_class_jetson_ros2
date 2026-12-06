@@ -1,0 +1,18 @@
+# Python / 가상환경
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ROS 2 colcon 빌드 산출물
+jetson_ros2_ws/build/
+jetson_ros2_ws/install/
+jetson_ros2_ws/log/
+
+# 학습 중간 대용량 파일 (최종 정책 및 평가 지표만 보관)
+pc_sac_lab/outputs/*/checkpoints/
+pc_sac_lab/outputs/*/tensorboard/
+
+# OS 임시 파일
+.DS_Store
+Thumbs.db
