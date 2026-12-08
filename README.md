@@ -135,3 +135,47 @@ python3 deploy/real_policy_runner.py --run standard_z --model final --dry-run
 python3 deploy/real_policy_runner.py --run standard_z --model final
 ```
 *(대상 큐브/목표 큐브 클래스가 반대면 `--object-class cube2 --target-class cube1` 옵션 추가)*
+
+
+---
+
+### 실물 테스트 방법
+
+
+1. 정책 파일 로드 테스트
+   
+```bash
+cd ~/pc_sac_lab
+python3 -c 'from week12_sac.env import PushEnv; from stable_baselines3 import SAC; env = PushEnv(); SAC.load("outputs/standard_z/policy_best.zip", env=env, device="cpu"); print("OK"); env.close()'
+```
+
+---
+
+2. Jetson 터미널 3개로 실물 구동 (`ROS_DOMAIN_ID=3` 통일)
+
+* **터미널 1 (로봇 드라이버)**:
+  ```bash
+  source ~/ros2_base/install/setup.bash && source ~/jetson_ros2_ws/install/setup.bash
+  export ROS_DOMAIN_ID=3
+  ros2 run week09_mujoco_ros arm_io
+  ```
+* **터미널 2 (카메라 + YOLO)**:
+  ```bash
+  source ~/ros2_base/install/setup.bash && source ~/jetson_ros2_ws/install/setup.bash
+  export ROS_DOMAIN_ID=3
+  ros2 launch week07_vision_control object_detection.launch.py
+  ```
+* **터미널 3 (정책 추론 + 제어)**:
+  ```bash
+  source ~/ros2_base/install/setup.bash && source ~/week7/.venv/bin/activate
+  export ROS_DOMAIN_ID=3
+  cd ~/pc_sac_lab
+
+  # 1) 모터 정지 상태로 예측값만 먼저 확인
+  python3 deploy/real_policy_runner.py --run standard_z --model best --dry-run
+
+  # 2) 정상 확인되면 토크 ON 후 실제 구동 (위험 시 Ctrl+C -> 토크 OFF)
+  ros2 service call /robot/set_torque std_srvs/srv/SetBool "{data: true}"
+  python3 deploy/real_policy_runner.py --run standard_z --model best
+  ```
+
