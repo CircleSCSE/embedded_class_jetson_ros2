@@ -1,6 +1,6 @@
 # 3조_embedded_system__repo
 
-- 기여 부분
+## 기여 부분
     - **김지윤**
         - 폴더, 파일 전체 구조 통합 및 구축
         - 호환성, 환경 문제 해소 및 병합
@@ -16,7 +16,7 @@
 
 ---
 
-[ 작동 되는 명령어 목록 : 순서대로 실행 ] 
+## [ 작동 되는 명령어 목록 : 순서대로 실행 ] 
 
 source ~/ros2
 가상환경 활성화 : source ~/week7/.venv/bin/activate
@@ -92,6 +92,7 @@ ros2 topic pub --once /safety/torque_enable std_msgs/msg/Bool "{data: false}"
         - 드라이브에 백업하는 속도가 빨라짐.
         - 작업이 단순해짐
 
+<<<<<<< HEAD
 - 2026-12-08
     - AI를 기반으로 수업 자료들을 엮어서 구성하니 겪은 난관
         - 폴더 구조를 깔끔하게 만들었어야 했다. pc용, jetson용으로 나눈 뒤에 즉흥으로 jetson에서만 파일을 단독으로 이용해서 하려하니 문제가 생겼다. 파일 경로가 난잡해졌다.
@@ -108,3 +109,104 @@ ros2 topic pub --once /safety/torque_enable std_msgs/msg/Bool "{data: false}"
     - 오류 원인 파악의 어려움
         - 하드웨어적으로 로봇 팔이 인식이 안된다는 원인인 것으로 보였다.
         - 그러나 코드에 대한 신뢰가 떨어지니, ‘정말 그것만이 원인일까?’라는 의문이 생겨서 하드웨어적인 원인 하나로 100% 특정짓기가 어려웠다.
+=======
+**Jetson 터미널 1 (로봇 드라이버 `arm_io`)**:
+```bash
+source ~/ros2_base/install/setup.bash
+source ~/jetson_ros2_ws/install/setup.bash
+export ROS_DOMAIN_ID=<조별_Domain_ID>
+
+ros2 run week09_mujoco_ros arm_io
+```
+
+**Jetson 터미널 2 (Top 카메라 + YOLO 인식)**:
+*(Jetson에 Ultralytics가 설치된 venv가 있다면 해당 venv를 먼저 activate)*
+```bash
+source ~/ros2_base/install/setup.bash
+source ~/jetson_ros2_ws/install/setup.bash
+export ROS_DOMAIN_ID=<조별_Domain_ID>
+
+ros2 launch week07_vision_control object_detection.launch.py
+```
+
+---
+
+## 3. 실물 연동 시 PC 터미널 실행
+
+PC에서 학습된 `.venv`(SB3/PyTorch)와 ROS 2(`rclpy`)를 동시에 사용하려면 실행 전 아래 환경 변수를 적용합니다.
+```bash
+source /opt/ros/humble/setup.bash
+cd ~/pc_sac_lab
+source .venv/bin/activate
+export PYTHONPATH=/opt/ros/humble/local/lib/python3.10/dist-packages:$PYTHONPATH
+export ROS_DOMAIN_ID=<조별_Domain_ID>
+export PYTHONDONTWRITEBYTECODE=1
+```
+
+### 3.1 토크 해제/활성화 및 수신 확인
+```bash
+# 토크 OFF (안전 정지 / 손으로 위치 확인)
+ros2 service call /robot/set_torque std_srvs/srv/SetBool "{data: false}"
+
+# 토크 ON (구동 준비)
+ros2 service call /robot/set_torque std_srvs/srv/SetBool "{data: true}"
+
+# 실시간 관절 상태 및 YOLO 인식 수신 확인
+ros2 topic echo /real/joint_states --once
+ros2 topic echo /vision/cube1/pixel --once
+```
+
+### 3.2 학습된 SAC 정책으로 실물 로봇 구동
+```bash
+# 1단계: 모터 안 움직이고 예측값만 로그로 확인 (안전 점검)
+python3 deploy/real_policy_runner.py --run standard_z --model final --dry-run
+
+# 2단계: 실제 로봇 구동 (토크 ON 상태에서 실행, 이상 시 Ctrl+C 후 토크 OFF)
+python3 deploy/real_policy_runner.py --run standard_z --model final
+```
+*(대상 큐브/목표 큐브 클래스가 반대면 `--object-class cube2 --target-class cube1` 옵션 추가)*
+
+
+---
+
+### 실물 테스트 방법
+
+
+1. 정책 파일 로드 테스트
+   
+```bash
+cd ~/pc_sac_lab
+python3 -c 'from week12_sac.env import PushEnv; from stable_baselines3 import SAC; env = PushEnv(); SAC.load("outputs/standard_z/policy_best.zip", env=env, device="cpu"); print("OK"); env.close()'
+```
+
+---
+
+2. Jetson 터미널 3개로 실물 구동 (`ROS_DOMAIN_ID=3` 통일)
+
+* **터미널 1 (로봇 드라이버)**:
+  ```bash
+  source ~/ros2_base/install/setup.bash && source ~/jetson_ros2_ws/install/setup.bash
+  export ROS_DOMAIN_ID=3
+  ros2 run week09_mujoco_ros arm_io
+  ```
+* **터미널 2 (카메라 + YOLO)**:
+  ```bash
+  source ~/ros2_base/install/setup.bash && source ~/jetson_ros2_ws/install/setup.bash
+  export ROS_DOMAIN_ID=3
+  ros2 launch week07_vision_control object_detection.launch.py
+  ```
+* **터미널 3 (정책 추론 + 제어)**:
+  ```bash
+  source ~/ros2_base/install/setup.bash && source ~/week7/.venv/bin/activate
+  export ROS_DOMAIN_ID=3
+  cd ~/pc_sac_lab
+
+  # 1) 모터 정지 상태로 예측값만 먼저 확인
+  python3 deploy/real_policy_runner.py --run standard_z --model best --dry-run
+
+  # 2) 정상 확인되면 토크 ON 후 실제 구동 (위험 시 Ctrl+C -> 토크 OFF)
+  ros2 service call /robot/set_torque std_srvs/srv/SetBool "{data: true}"
+  python3 deploy/real_policy_runner.py --run standard_z --model best
+  ```
+
+>>>>>>> b8b259d38afac8968cfc43b70710c98bb1cc1adc
