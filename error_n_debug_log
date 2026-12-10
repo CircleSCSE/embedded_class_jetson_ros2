@@ -1,0 +1,895 @@
+# [ 작업 과정 전체에서 겪은 에러 내역 및 디버깅을 위해 넣은 코드 로그 ]
+
+- `ls -la /dev/ttyACM* /dev/ttyUSB*` 실행 시 출력 없음
+
+.venv) tue@soda-desktop:~/Desktop/tue_termProject$ PYTHONNOUSERSITE=1 python3 runner.py
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+
+setattr(self, word, getattr(machar, word).flat[0])
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+
+return self._float_to_str(self.smallest_subnormal)
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+
+setattr(self, word, getattr(machar, word).flat[0])
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+
+return self._float_to_str(self.smallest_subnormal)
+
+Wrapping the env with a `Monitor` wrapper
+
+Wrapping the env in a DummyVecEnv.
+
+Checking servo phase values...
+
+Motor 1: Phase already 0 ✓
+
+Motor 2: Phase already 0 ✓
+
+Motor 3: Phase already 0 ✓
+
+Motor 4: Phase already 0 ✓
+
+Motor 5: Phase already 0 ✓
+
+Motor 6: Phase already 0 ✓
+
+Disabling all servos...
+
+Motor 1: Disabled ✓
+
+Motor 2: Disabled ✓
+
+Motor 3: Disabled ✓
+
+Motor 4: Disabled ✓
+
+Motor 5: Disabled ✓
+
+Motor 6: Disabled ✓
+
+Error generated. /dvs/git/dirty/git-master_linux/multimedia/nvgstreamer/gst-nvarguscamera/gstnvarguscamerasrc.cpp, execute:803 Failed to create CaptureSession
+
+[ WARN:0@7.043] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+
+Gtk-Message: 03:35:36.390: Failed to load module "canberra-gtk-module"
+
+[INFO] [1796891736.398414051] [real_sac_policy_runner]: Loaded policy=outputs/policy_best.zip | yolo=vision_control/vision_pose_best.pt | obj=cube1 tgt=cube2 | rate=15.0Hz | dry_run=False | no_arm=False | torque_req=False
+
+[WARN] [1796891736.420180722] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891736.433084938] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[INFO] [1796891738.433174899] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891738.472079681] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891740.434115278] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891740.517697877] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891742.499680706] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891742.519972654] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891744.499728419] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891744.569080273] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891746.568997036] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891746.620382024] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891748.571670343] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891748.668240872] [real_sac_policy_runner]: Topcam frame read failed
+
+[INFO] [1796891750.634031524] [real_sac_policy_runner]: Waiting for /vision cube detections...
+
+[WARN] [1796891750.672735949] [real_sac_policy_runner]: Topcam frame read failed
+
+—--------
+
+python3 -c "import cv2; cap = cv2.VideoCapture('nvarguscamerasrc sensor-id=0 ! video/x-raw(memory:NVMM), width=1920, height=1080, framerate=30/1, format=NV12 ! nvvidconv flip-method=0 ! video/x-raw, format=BGRx ! videoconvert ! video/x-raw, format=BGR ! appsink max-buffers=1 drop=true sync=false', cv2.CAP_GSTREAMER); print('opened:', cap.isOpened()); cap.release()"
+
+tue@soda-desktop:~/Desktop/tue_termProject$ python3 vision_train/yolo_dataset_tool.py
+
+Traceback (most recent call last):
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_dataset_tool.py", line 22, in <module>
+
+from vision_control.vision_common import (
+
+ModuleNotFoundError: No module named 'vision_control'
+
+tue@soda-desktop:~/Desktop/tue_termProject$ find ~ -maxdepth 4 -name"*yolodatasettool*"-o-name"*visioncontrol*" 2>/dev/null
+
+/home/tue/Desktop/tue_termProject/vision_train/yolo_dataset_tool.py
+
+/home/tue/Desktop/tue_termProject/vision_control
+
+/home/tue/jetson_term_project/ros2_ws/src/week07_vision_control
+
+/home/tue/jetson_term_project/ros2_ws/src/yolo_dataset_tool.py
+
+/home/tue/jetson_term_project/ros2_ws/install/week07_vision_control
+
+/home/tue/jetson_term_project/ros2_ws/build/week07_vision_control
+
+/home/tue/jetson_ros2_ws/log/build_2026-12-01_05-55-21/week07_vision_control
+
+/home/tue/jetson_ros2_ws/log/build_2026-12-01_05-54-19/week07_vision_control
+
+/home/tue/jetson_ros2_ws/log/build_2026-12-01_05-34-52/week07_vision_control
+
+/home/tue/jetson_ros2_ws/log/build_2026-12-07_23-55-14/week07_vision_control
+
+/home/tue/jetson_ros2_ws/src/week07_vision_control
+
+/home/tue/jetson_ros2_ws/src/week07_vision_control/week07_vision_control
+
+/home/tue/jetson_ros2_ws/install/week07_vision_control
+
+/home/tue/jetson_ros2_ws/build/week07_vision_control
+
+/home/tue/jetson_ros2_ws/build/week07_vision_control/week07_vision_control.egg-info
+
+/home/tue/week7/week07_vision_control
+
+/home/tue/week7/week07_vision_control/week07_vision_control
+
+/home/tue/week7/week07_vision_control/resource/week07_vision_control
+
+/home/tue/week7/log/build_2026-10-27_09-11-50/week07_vision_control
+
+/home/tue/week7/install/week07_vision_control
+
+/home/tue/week7/yolo_dataset_tool.py
+
+/home/tue/week7/__pycache__/yolo_dataset_tool.cpython-310.pyc
+
+/home/tue/week7/build/week07_vision_control
+
+/home/tue/week7/build/week07_vision_control/week07_vision_control
+
+/home/tue/week7/build/week07_vision_control/week07_vision_control.egg-info
+
+/home/tue/week12/sac_lab/vision_control
+
+tue@soda-desktop:~/Desktop/tue_termProject$ python3 vision_train/yolo_dataset_tool.py
+
+Traceback (most recent call last):
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_dataset_tool.py", line 22, in <module>
+
+from week07_vision_control.vision_common import (
+
+ModuleNotFoundError: No module named 'week07_vision_control'
+
+tue@soda-desktop:~/Desktop/tue_termProject$ python3 vision_train/yolo_dataset_tool.py
+
+Traceback (most recent call last):
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_dataset_tool.py", line 22, in <module>
+
+from week07_vision_control.vision_common import (
+
+ModuleNotFoundError: No module named 'week07_vision_control'
+
+tue@soda-desktop:~/Desktop/tue_termProject$ PYTHONPATH=. python3 vision_train/yolo_dataset_tool.py
+
+Traceback (most recent call last):
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_dataset_tool.py", line 428, in <module>
+
+main()
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_dataset_tool.py", line 416, in main
+
+config = load_config(args.config, ROOT)
+
+File "/home/tue/Desktop/tue_termProject/vision_control/vision_common.py", line 52, in load_config
+
+data = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+File "/usr/lib/python3.10/pathlib.py", line 1134, in read_text
+
+with self.open(mode='r', encoding=encoding, errors=errors) as f:
+
+File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+
+return self._accessor.open(self, mode, buffering, encoding, errors,
+
+FileNotFoundError: [Errno 2] No such file or directory: '/home/tue/Desktop/tue_termProject/vision_train/vision_control/config/vision.yaml'
+
+PYTHONPATH=. python3 vision_train/yolo_dataset_tool.py --config vision_control/vision.yaml
+
+tue@soda-desktop:~/Desktop/tue_termProject$ PYTHONPATH=. python3 vision_train/yolo_finetune.py --config vision_control/vision.yaml
+
+Traceback (most recent call last):
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_finetune.py", line 122, in <module>
+
+main()
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_finetune.py", line 109, in main
+
+model_path = fine_tune(args, config)
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_finetune.py", line 78, in fine_tune
+
+raise RuntimeError("CUDA를 사용할 수 없습니다. NVIDIA PyTorch 환경을 조교와 확인하세요.")
+
+RuntimeError: CUDA를 사용할 수 없습니다. NVIDIA PyTorch 환경을 조교와 확인하세요.
+
+python3 -c "import torch; print(torch.__file__, torch.__version__, 'cuda:', torch.cuda.is_available())"
+
+python3 -s -c "import torch; print(torch.__file__, torch.__version__, 'cuda:', torch.cuda.is_available())"
+
+pip uninstall -y torch torchvision torchaudio
+
+python3 -c "import torch, ultralytics; print(torch.__file__, torch.__version__, 'cuda:', torch.cuda.is_available())"
+
+.venv) tue@soda-desktop:~/Desktop/tue_termProject$ PYTHONPATH=. python3 vision_train/yolo_finetune.py --config vision_control/vision.yaml
+
+RuntimeError: module was compiled against NumPy C-API version 0x12 (NumPy 2.0) but the running NumPy has C-API version 0x11. Check the section C-API incompatibility at the Troubleshooting ImportError section at https://numpy.org/devdocs/user/troubleshooting-importerror.html#c-api-incompatibility for indications on how to solve this problem.
+
+ImportError: numpy._core.multiarray failed to import
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_finetune.py", line 122, in <module>
+
+main()
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_finetune.py", line 109, in main
+
+model_path = fine_tune(args, config)
+
+File "/home/tue/Desktop/tue_termProject/vision_train/yolo_finetune.py", line 79, in fine_tune
+
+from ultralytics import YOLO
+
+File "<frozen importlib._bootstrap>", line 1075, in _handle_fromlist
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/ultralytics/__init__.py", line 38, in __getattr__
+
+return getattr(importlib.import_module("ultralytics.models"), name)
+
+File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+
+return _bootstrap._gcd_import(name[level:], package, level)
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/ultralytics/models/__init__.py", line 6, in <module>
+
+from .sam import SAM
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/ultralytics/models/sam/__init__.py", line 3, in <module>
+
+from .model import SAM
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/ultralytics/models/sam/model.py", line 24, in <module>
+
+from .predict import Predictor, SAM2Predictor, SAM3Predictor
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/ultralytics/models/sam/predict.py", line 40, in <module>
+
+from .sam3.geometry_encoders import Prompt
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/ultralytics/models/sam/sam3/geometry_encoders.py", line 7, in <module>
+
+import torchvision
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/torchvision/__init__.py", line 10, in <module>
+
+from torchvision import _meta_registrations, datasets, io, models, ops, transforms, utils  # usort:skip
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/torchvision/models/__init__.py", line 2, in <module>
+
+from .convnext import *
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/torchvision/models/convnext.py", line 8, in <module>
+
+from ..ops.misc import Conv2dNormActivation, Permute
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/torchvision/ops/__init__.py", line 1, in <module>
+
+from ._register_onnx_ops import _register_custom_op
+
+File "/home/tue/week7/.venv/lib/python3.10/site-packages/torchvision/ops/_register_onnx_ops.py", line 5, in <module>
+
+from torch.onnx import symbolic_opset11 as opset11
+
+File "/usr/local/lib/python3.10/dist-packages/torch/onnx/__init__.py", line 61, in <module>
+
+from ._internal.onnxruntime import (
+
+File "/usr/local/lib/python3.10/dist-packages/torch/onnx/_internal/onnxruntime.py", line 35, in <module>
+
+import onnx
+
+File "/home/tue/.local/lib/python3.10/site-packages/onnx/__init__.py", line 130, in <module>
+
+from onnx import (
+
+File "/home/tue/.local/lib/python3.10/site-packages/onnx/compose.py", line 8, in <module>
+
+from onnx import (
+
+File "/home/tue/.local/lib/python3.10/site-packages/onnx/helper.py", line 18, in <module>
+
+from onnx import _mapping, defs
+
+File "/home/tue/.local/lib/python3.10/site-packages/onnx/_mapping.py", line 8, in <module>
+
+import ml_dtypes
+
+File "/home/tue/.local/lib/python3.10/site-packages/ml_dtypes/__init__.py", line 45, in <module>
+
+from ml_dtypes._finfo import finfo
+
+File "/home/tue/.local/lib/python3.10/site-packages/ml_dtypes/_finfo.py", line 19, in <module>
+
+from ml_dtypes._ml_dtypes_ext import bcomplex32
+
+SystemError: <built-in function __import__> returned a result with an exception set
+
+PYTHONNOUSERSITE=1 PYTHONPATH=. python3 vision_train/yolo_finetune.py --config vision_control/vision.yaml
+
+python3 -m vision_control.top_camera_publisher
+
+Traceback (most recent call last):
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 58, in get_package_prefix
+
+content, package_prefix = get_resource('packages', package_name)
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/resources.py", line 86, in get_resource
+
+raise LookupError(
+
+LookupError: Could not find the resource 'week07_vision_control' of type 'packages'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+
+return _run_code(code, main_globals, None,
+
+File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+
+exec(code, run_globals)
+
+File "/home/tue/Desktop/tue_termProject/vision_control/top_camera_publisher.py", line 60, in <module>
+
+main()
+
+File "/home/tue/Desktop/tue_termProject/vision_control/top_camera_publisher.py", line 48, in main
+
+node = TopCameraPublisher()
+
+File "/home/tue/Desktop/tue_termProject/vision_control/top_camera_publisher.py", line 19, in __init__
+
+share = Path(get_package_share_directory("week07_vision_control"))
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 80, in get_package_share_directory
+
+path = os.path.join(get_package_prefix(package_name), 'share', package_name)
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 60, in get_package_prefix
+
+raise PackageNotFoundError(
+
+ament_index_python.packages.PackageNotFoundError: "package 'week07_vision_control' not found, searching: ['/home/tue/ros2_base/install']"
+
+(.venv) tue@soda-desktop:~/Desktop/tue_termProject$ PYTHONNOUSERSITE=1 PYTHONPATH=. python3 -m vision_control.yolo_object_detector
+
+Traceback (most recent call last):
+
+File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+
+return _run_code(code, main_globals, None,
+
+File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+
+exec(code, run_globals)
+
+File "/home/tue/Desktop/tue_termProject/vision_control/yolo_object_detector.py", line 7, in <module>
+
+from ament_index_python.packages import get_package_share_directory
+
+ModuleNotFoundError: No module named 'ament_index_python'
+
+source ~/ros2_base/install/setup.bash
+
+source ~/week7/.venv/bin/activate
+
+cd ~/Desktop/tue_termProject
+
+PYTHONNOUSERSITE=1 PYTHONPATH=. python3 -m vision_control.yolo_object_detector
+
+—-
+
+tue@soda-desktop:~/Desktop/tue_termProject$ source ~/ros2_base/install/setup.bash
+
+source ~/week7/.venv/bin/activate
+
+cd ~/week12/sac_lab
+
+PYTHONNOUSERSITE=1 python3 -m arm_control.joint_controller
+
+source ~/ros2_base/install/setup.bash
+
+ros2 topic pub --once /safety/torque_enable std_msgs/msg/Bool "{data: true}"
+
+Traceback (most recent call last):
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 58, in get_package_prefix
+
+content, package_prefix = get_resource('packages', package_name)
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/resources.py", line 86, in get_resource
+
+raise LookupError(
+
+LookupError: Could not find the resource 'week05_joint_control' of type 'packages'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+
+return _run_code(code, main_globals, None,
+
+File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+
+exec(code, run_globals)
+
+File "/home/tue/week12/sac_lab/arm_control/joint_controller.py", line 279, in <module>
+
+main()
+
+File "/home/tue/week12/sac_lab/arm_control/joint_controller.py", line 248, in main
+
+get_package_share_directory("week05_joint_control")
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 80, in get_package_share_directory
+
+path = os.path.join(get_package_prefix(package_name), 'share', package_name)
+
+File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 60, in get_package_prefix
+
+raise PackageNotFoundError(
+
+ament_index_python.packages.PackageNotFoundError: "package 'week05_joint_control' not found, searching: ['/home/tue/ros2_base/install']"
+
+Waiting for at least 1 matching subscription(s)...
+
+Waiting for at least 1 matching subscription(s)...
+
+Waiting for at least 1 matching subscription(s)...
+
+Waiting for at least 1 matching subscription(s)...
+
+—--
+
+tue@soda-desktop:~/Desktop/tue_termProject$ source ~/ros2_base/install/setup.bash
+
+source ~/week7/.venv/bin/activate
+
+cd ~/week12/sac_lab
+
+PYTHONNOUSERSITE=1 python3 -m arm_control.joint_controller
+
+source ~/ros2_base/install/setup.bash
+
+ros2 topic pub --once /safety/torque_enable std_msgs/msg/Bool "{data: true}"
+
+Traceback (most recent call last):
+
+&nbsp;&nbsp;File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 58, in get_package_prefix
+
+&nbsp;&nbsp;&nbsp;&nbsp;content, package_prefix = get_resource('packages', package_name)
+
+&nbsp;&nbsp;File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/resources.py", line 86, in get_resource
+
+&nbsp;&nbsp;&nbsp;&nbsp;raise LookupError(
+
+LookupError: Could not find the resource 'week05_joint_control' of type 'packages'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+&nbsp;&nbsp;File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+
+&nbsp;&nbsp;&nbsp;&nbsp;return _run_code(code, main_globals, None,
+
+&nbsp;&nbsp;File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+
+&nbsp;&nbsp;&nbsp;&nbsp;exec(code, run_globals)
+
+&nbsp;&nbsp;File "/home/tue/week12/sac_lab/arm_control/joint_controller.py", line 279, in <module>
+
+&nbsp;&nbsp;&nbsp;&nbsp;main()
+
+&nbsp;&nbsp;File "/home/tue/week12/sac_lab/arm_control/joint_controller.py", line 248, in main
+
+&nbsp;&nbsp;&nbsp;&nbsp;get_package_share_directory("week05_joint_control")
+
+&nbsp;&nbsp;File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 80, in get_package_share_directory
+
+&nbsp;&nbsp;&nbsp;&nbsp;path = os.path.join(get_package_prefix(package_name), 'share', package_name)
+
+&nbsp;&nbsp;File "/home/tue/ros2_base/install/lib/python3.10/site-packages/ament_index_python/packages.py", line 60, in get_package_prefix
+
+&nbsp;&nbsp;&nbsp;&nbsp;raise PackageNotFoundError(
+
+ament_index_python.packages.PackageNotFoundError: "package 'week05_joint_control' not found, searching: ['/home/tue/ros2_base/install']"
+
+Waiting for at least 1 matching subscription(s)...
+
+Waiting for at least 1 matching subscription(s)...
+
+Waiting for at least 1 matching subscription(s)...
+
+Waiting for at least 1 matching subscription(s)...
+
+str(Path(__file__).resolve().parent / "joints.yaml")
+
+(.venv) tue@soda-desktop:~/week12/sac_lab$ PYTHONNOUSERSITE=1 python3 -m arm_control.joint_controller
+
+Traceback (most recent call last):
+
+File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+
+return _run_code(code, main_globals, None,
+
+File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+
+exec(code, run_globals)
+
+File "/home/tue/week12/sac_lab/arm_control/joint_controller.py", line 276, in <module>
+
+main()
+
+File "/home/tue/week12/sac_lab/arm_control/joint_controller.py", line 247, in main
+
+config_path = str(Path(__file__).resolve().parent / "joints.yaml")
+
+NameError: name 'Path' is not defined. Did you mean: 'math'?
+
+—-
+
+- 실행 코드
+    - 터미널 1 : cd ~/Desktop/tue_termProject
+    - PYTHONNOUSERSITE=1 PYTHONPATH=. python3 -m vision_control.top_camera_publisher
+    - 터미널 2 : cd ~/Desktop/tue_termProject
+    - PYTHONNOUSERSITE=1 PYTHONPATH=. python3 -m vision_control.yolo_object_detector
+
+터미널3
+
+source ~/ros2_base/install/setup.bash
+
+source ~/week7/.venv/bin/activate
+
+PYTHONNOUSERSITE=1 python3 -m arm_control.joint_controller
+
+source ~/ros2_base/install/setup.bash
+
+ros2 topic pub --once /safety/torque_enable std_msgs/msg/Bool "{data: true}"
+
+터미널 4
+
+source ~/ros2_base/install/setup.bash
+
+source ~/week7/.venv/bin/activate
+
+PYTHONNOUSERSITE=1 python3 runner.py --dry-run
+
+PYTHONNOUSERSITE=1 python3 runner.py
+
+—--
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+
+setattr(self, word, getattr(machar, word).flat[0])
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+
+return self._float_to_str(self.smallest_subnormal)
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+
+setattr(self, word, getattr(machar, word).flat[0])
+
+/usr/local/lib/python3.10/dist-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+
+return self._float_to_str(self.smallest_subnormal)
+
+Wrapping the env with a `Monitor` wrapper
+
+Wrapping the env in a DummyVecEnv.
+
+Checking servo phase values...
+
+Motor 1: Phase already 0 ✓
+
+Motor 2: Phase already 0 ✓
+
+Motor 3: Phase already 0 ✓
+
+Motor 4: Phase already 0 ✓
+
+Motor 5: Phase already 0 ✓
+
+Motor 6: Phase already 0 ✓
+
+Disabling all servos...
+
+Motor 1: Disabled ✓
+
+Motor 2: Disabled ✓
+
+Motor 3: Disabled ✓
+
+Motor 4: Disabled ✓
+
+Motor 5: Disabled ✓
+
+Motor 6: Disabled ✓
+
+GST_ARGUS: Creating output stream
+
+CONSUMER: Waiting until producer is connected...
+
+GST_ARGUS: Available Sensor modes :
+
+GST_ARGUS: 3280 x 2464 FR = 21.000000 fps Duration = 47619048 ; Analog Gain range min 1.000000, max 10.625000; Exposure Range min 13000, max 683709000;
+
+GST_ARGUS: 3280 x 1848 FR = 28.000001 fps Duration = 35714284 ; Analog Gain range min 1.000000, max 10.625000; Exposure Range min 13000, max 683709000;
+
+GST_ARGUS: 1920 x 1080 FR = 29.999999 fps Duration = 33333334 ; Analog Gain range min 1.000000, max 10.625000; Exposure Range min 13000, max 683709000;
+
+GST_ARGUS: 1640 x 1232 FR = 29.999999 fps Duration = 33333334 ; Analog Gain range min 1.000000, max 10.625000; Exposure Range min 13000, max 683709000;
+
+GST_ARGUS: 1280 x 720 FR = 59.999999 fps Duration = 16666667 ; Analog Gain range min 1.000000, max 10.625000; Exposure Range min 13000, max 683709000;
+
+GST_ARGUS: Running with following settings:
+
+Camera index = 0
+
+Camera mode  = 2
+
+Output Stream W = 1920 H = 1080
+
+seconds to Run    = 0
+
+Frame Rate = 29.999999
+
+GST_ARGUS: Setup Complete, Starting captures for 0 seconds
+
+GST_ARGUS: Starting repeat capture requests.
+
+CONSUMER: Producer has connected; continuing.
+
+[ WARN:0@6.570] global cap_gstreamer.cpp:1777 open OpenCV | GStreamer warning: Cannot query video position: status=0, value=-1, duration=-1
+
+Gtk-Message: 04:01:20.703: Failed to load module "canberra-gtk-module"
+
+[INFO] [1796893280.710657139] [real_sac_policy_runner]: Loaded policy=outputs/policy_best.zip | yolo=vision_control/vision_pose_best.pt | obj=cube1 tgt=cube2 | rate=15.0Hz | dry_run=False | no_arm=False | torque_req=False
+
+[INFO] [1796893283.026834701] [real_sac_policy_runner]: [step=1] action=[      0.901       0.574       0.391] obj_uv=[      294.2       297.8] tgt_uv=[      299.3       379.7]
+
+[INFO] [1796893283.028098156] [real_sac_policy_runner]: Torque enable requested: True
+
+[WARN] [1796893283.038053722] [real_sac_policy_runner]: Servo torque enabled
+
+[INFO] [1796893285.110723157] [real_sac_policy_runner]: [step=16] action=[      0.987      -0.345       0.328] obj_uv=[      294.1       297.9] tgt_uv=[      299.3       379.8]
+
+[INFO] [1796893287.128485967] [real_sac_policy_runner]: [step=31] action=[      0.976       -0.22      -0.024] obj_uv=[      293.9       297.9] tgt_uv=[      299.2       379.6]
+
+[INFO] [1796893289.122950876] [real_sac_policy_runner]: [step=46] action=[      0.984      -0.628      -0.526] obj_uv=[      294.8         310] tgt_uv=[      299.2       379.8]
+
+[INFO] [1796893291.141150912] [real_sac_policy_runner]: [step=61] action=[      0.889      -0.064       0.073] obj_uv=[        300       314.3] tgt_uv=[      299.2       379.7]
+
+[INFO] [1796893293.187168990] [real_sac_policy_runner]: [step=76] action=[      0.213       0.223       0.465] obj_uv=[      300.5       314.1] tgt_uv=[      298.9       379.6]
+
+[INFO] [1796893294.957046704] [real_sac_policy_runner]: [step=91] action=[        0.2       0.214       0.444] obj_uv=[      299.9       314.1] tgt_uv=[      299.1       379.7]
+
+[INFO] [1796893296.764413986] [real_sac_policy_runner]: [step=106] action=[      0.111       -0.04       0.277] obj_uv=[      301.1       314.3] tgt_uv=[        299       379.7]
+
+[INFO] [1796893298.821177184] [real_sac_policy_runner]: [step=121] action=[      0.116      -0.088       0.336] obj_uv=[      301.1       314.3] tgt_uv=[      299.1       379.7]
+
+[INFO] [1796893300.834455534] [real_sac_policy_runner]: [step=136] action=[      0.113      -0.086       0.335] obj_uv=[      301.1       314.3] tgt_uv=[        299       379.8]
+
+[INFO] [1796893302.863864574] [real_sac_policy_runner]: [step=151] action=[      0.112      -0.086       0.337] obj_uv=[      301.1       314.3] tgt_uv=[        299       379.5]
+
+[INFO] [1796893304.908545403] [real_sac_policy_runner]: [step=166] action=[      0.112      -0.086       0.336] obj_uv=[      301.1       314.3] tgt_uv=[        299       379.6]
+
+[INFO] [1796893306.945823110] [real_sac_policy_runner]: [step=181] action=[      0.113      -0.086       0.337] obj_uv=[      301.1       314.3] tgt_uv=[        299       379.6]
+
+[INFO] [1796893308.959888935] [real_sac_policy_runner]: [step=196] action=[      0.118      -0.094       0.331] obj_uv=[      301.1       314.3] tgt_uv=[      299.3       379.8]
+
+[INFO] [1796893310.862510270] [real_sac_policy_runner]: [step=211] action=[      0.115      -0.086       0.337] obj_uv=[      301.1       314.3] tgt_uv=[        299       379.8]
+
+^C
+
+Disabling all servos...
+
+Motor 1: Disabled ✓
+
+Motor 2: Disabled ✓
+
+Motor 3: Disabled ✓
+
+Motor 4: Disabled ✓
+
+Motor 5: Disabled ✓
+
+Motor 6: Disabled ✓
+
+Disabling all servos...
+
+Motor 1: Disabled ✓
+
+Motor 2: Disabled ✓
+
+Motor 3: Disabled ✓
+
+Motor 4: Disabled ✓
+
+Motor 5: Disabled ✓
+
+Motor 6: Disabled ✓
+
+GST_ARGUS: Cleaning up
+
+CONSUMER: Done Success
+
+GST_ARGUS: Done Success
+
+—--
+
+[INFO] [1796894189.753449716] [real_sac_policy_runner]: [step=1] action=[      0.171          -1      -0.781] obj_uv=[      264.5       295.6] tgt_uv=[      309.8       376.1]
+
+[INFO] [1796894191.750563015] [real_sac_policy_runner]: [step=16] action=[      0.981      -0.822        -0.8] obj_uv=[      264.3       295.8] tgt_uv=[      309.7       376.1]
+
+[INFO] [1796894193.783352591] [real_sac_policy_runner]: [step=31] action=[      0.968        -0.7      -0.687] obj_uv=[      263.7         300] tgt_uv=[      309.6       375.9]
+
+[INFO] [1796894195.348505966] [real_sac_policy_runner]: [step=46] action=[      0.887      -0.653      -0.312] obj_uv=[      263.4       317.3] tgt_uv=[      309.7         376]
+
+[INFO] [1796894197.360907119] [real_sac_policy_runner]: [step=61] action=[      0.786      -0.883       0.145] obj_uv=[        268       329.7] tgt_uv=[      309.8         376]
+
+[INFO] [1796894199.342960026] [real_sac_policy_runner]: [step=76] action=[       0.17      -0.525       0.409] obj_uv=[      266.8       339.1] tgt_uv=[      309.8       375.9]
+
+[INFO] [1796894201.175306763] [real_sac_policy_runner]: [step=91] action=[     -0.208      -0.456       0.329] obj_uv=[      265.2         342] tgt_uv=[      309.8         376]
+
+[INFO] [1796894202.945430157] [real_sac_policy_runner]: [step=106] action=[     -0.274      -0.534        0.43] obj_uv=[        265       342.6] tgt_uv=[      309.9       376.2]
+
+[INFO] [1796894204.766562418] [real_sac_policy_runner]: [step=121] action=[      -0.15      -0.483       0.246] obj_uv=[      265.1       342.6] tgt_uv=[      309.9       376.1]
+
+[INFO] [1796894206.404200790] [real_sac_policy_runner]: [step=136] action=[     -0.247       -0.44       0.047] obj_uv=[      265.2       342.5] tgt_uv=[      309.8         376]
+
+[INFO] [1796894208.243247271] [real_sac_policy_runner]: [step=151] action=[     -0.161      -0.484       0.268] obj_uv=[      264.8       342.4] tgt_uv=[      309.8         376]
+
+[INFO] [1796894209.871487466] [real_sac_policy_runner]: [step=166] action=[     -0.118      -0.403        0.01] obj_uv=[      265.2       342.4] tgt_uv=[      309.8       376.1]
+
+[INFO] [1796894211.471964757] [real_sac_policy_runner]: [step=181] action=[      -0.11      -0.505       0.079] obj_uv=[      264.9       342.4] tgt_uv=[      309.9       376.2]
+
+[INFO] [1796894212.937106430] [real_sac_policy_runner]: [step=196] action=[     -0.164      -0.319       0.038] obj_uv=[        265       342.3] tgt_uv=[      309.7       376.1]
+
+[INFO] [1796894214.874884103] [real_sac_policy_runner]: [step=211] action=[     -0.179      -0.348       0.039] obj_uv=[        265       342.8] tgt_uv=[      309.8       375.9]
+
+[INFO] [1796894216.805447267] [real_sac_policy_runner]: [step=226] action=[     -0.286      -0.326         0.1] obj_uv=[      264.8       343.2] tgt_uv=[        310       376.2]
+
+—-
+
+[INFO] [1796895590.523685198] [real_sac_policy_runner]: [step=1] action=[      0.701          -1       0.266] obj_uv=[      257.5       296.8] tgt_uv=[      314.2       374.2]
+
+[INFO] [1796895592.537820266] [real_sac_policy_runner]: [step=16] action=[      0.742      -0.846       0.539] obj_uv=[      257.5       296.8] tgt_uv=[      314.1       374.2]
+
+[INFO] [1796895594.447404134] [real_sac_policy_runner]: [step=31] action=[      0.981      -0.721      -0.332] obj_uv=[      257.3       296.8] tgt_uv=[      314.2       374.2]
+
+[INFO] [1796895596.296302150] [real_sac_policy_runner]: [step=46] action=[      0.982      -0.814      -0.667] obj_uv=[      257.4       296.9] tgt_uv=[      314.1       374.3]
+
+[INFO] [1796895598.190282983] [real_sac_policy_runner]: [step=61] action=[      0.984      -0.751      -0.582] obj_uv=[      257.3       296.8] tgt_uv=[      314.1       374.3]
+
+[INFO] [1796895600.163976058] [real_sac_policy_runner]: [step=76] action=[      0.815      -0.904       -0.05] obj_uv=[        257       304.3] tgt_uv=[      314.2       374.2]
+
+[INFO] [1796895602.072727792] [real_sac_policy_runner]: [step=91] action=[      0.939      -0.835       0.277] obj_uv=[        262       313.8] tgt_uv=[      314.1       374.3]
+
+[INFO] [1796895604.065525723] [real_sac_policy_runner]: [step=106] action=[      0.172       0.434        0.34] obj_uv=[      262.6       314.5] tgt_uv=[        314       374.4]
+
+[INFO] [1796895606.209352812] [real_sac_policy_runner]: [step=121] action=[      0.548       0.347       0.291] obj_uv=[      264.9       315.9] tgt_uv=[        314       374.2]
+
+[INFO] [1796895608.215942967] [real_sac_policy_runner]: [step=136] action=[      0.936      -0.809       0.638] obj_uv=[      267.3       316.6] tgt_uv=[        314       374.4]
+
+[INFO] [1796895610.222202462] [real_sac_policy_runner]: [step=151] action=[     -0.074       0.393       0.031] obj_uv=[      268.7       316.4] tgt_uv=[      314.1       374.2]
+
+[INFO] [1796895612.178825954] [real_sac_policy_runner]: [step=166] action=[      0.292       0.362       -0.04] obj_uv=[      269.1       316.5] tgt_uv=[        314       374.2]
+
+[INFO] [1796895614.067538340] [real_sac_policy_runner]: [step=181] action=[      0.317       0.218       0.248] obj_uv=[      268.9       316.7] tgt_uv=[      314.1       374.3]
+
+[INFO] [1796895616.078693636] [real_sac_policy_runner]: [step=196] action=[      0.239       0.289       0.056] obj_uv=[      269.1       316.4] tgt_uv=[      314.1       374.3]
+
+[INFO] [1796895618.057226723] [real_sac_policy_runner]: [step=211] action=[       0.02        0.28      -0.074] obj_uv=[      269.4       316.6] tgt_uv=[      314.1       374.3]
+
+[INFO] [1796895620.090072917] [real_sac_policy_runner]: [step=226] action=[      0.273       0.171       0.003] obj_uv=[      269.4       316.5] tgt_uv=[      314.2       374.2]
+
+—-
+
+[INFO] [1796896813.457318087] [real_sac_policy_runner]: [step=1] action=[      0.825          -1       0.366] obj_uv=[      260.6       295.7] tgt_uv=[      317.6       375.4]
+
+[INFO] [1796896813.458723751] [real_sac_policy_runner]: Torque enable requested: True
+
+[WARN] [1796896813.468430593] [real_sac_policy_runner]: Servo torque enabled
+
+[INFO] [1796896815.793182049] [real_sac_policy_runner]: [step=16] action=[      0.631      -0.861       0.467] obj_uv=[      260.3         300] tgt_uv=[      317.5       375.4]
+
+[INFO] [1796896818.194277817] [real_sac_policy_runner]: [step=31] action=[      0.715      -0.608      -0.024] obj_uv=[      262.4       306.4] tgt_uv=[      317.5       375.3]
+
+[INFO] [1796896820.352401249] [real_sac_policy_runner]: [step=46] action=[      0.258       0.238       0.048] obj_uv=[      262.5       306.5] tgt_uv=[      317.5       375.4]
+
+[INFO] [1796896822.594542894] [real_sac_policy_runner]: [step=61] action=[      0.211       0.308        0.06] obj_uv=[      263.5       307.3] tgt_uv=[      317.6       375.3]
+
+[INFO] [1796896824.752675135] [real_sac_policy_runner]: [step=76] action=[      0.253       0.256        0.01] obj_uv=[      264.5       307.7] tgt_uv=[      317.5       375.3]
+
+[INFO] [1796896826.606455192] [real_sac_policy_runner]: [step=91] action=[      0.185       0.339       0.091] obj_uv=[      264.7       307.8] tgt_uv=[      317.5       375.3]
+
+[INFO] [1796896828.491489266] [real_sac_policy_runner]: [step=106] action=[      0.196       0.229      -0.067] obj_uv=[      264.8       307.8] tgt_uv=[      317.5       375.4]
+
+[INFO] [1796896830.573748197] [real_sac_policy_runner]: [step=121] action=[      0.231       0.235       0.025] obj_uv=[      264.6       307.7] tgt_uv=[      317.5       375.4]
+
+[INFO] [1796896833.000189465] [real_sac_policy_runner]: [step=136] action=[      0.186       0.247      -0.239] obj_uv=[      265.6       308.8] tgt_uv=[      317.4       375.4]
+
+[INFO] [1796896835.277844448] [real_sac_policy_runner]: [step=151] action=[      0.185       0.374       0.282] obj_uv=[      265.6       309.2] tgt_uv=[      317.5       375.5]
+
+[INFO] [1796896837.282616816] [real_sac_policy_runner]: [step=166] action=[      0.091       0.201       0.264] obj_uv=[      265.9         310] tgt_uv=[      317.5       375.4]
+
+[INFO] [1796896839.758426986] [real_sac_policy_runner]: [step=181] action=[      0.091       0.231        0.26] obj_uv=[      265.7       309.8] tgt_uv=[      317.4       375.3]
+
+[INFO] [1796896842.193414484] [real_sac_policy_runner]: [step=196] action=[      0.095       0.213       0.258] obj_uv=[      265.7       309.5] tgt_uv=[      317.6       375.5]
+
+[INFO] [1796896843.586747600] [real_sac_policy_runner]: 제한 시간 30초 도달. 실행을 종료합니다.
+
+—
+
+[INFO] [1796897103.160180198] [real_sac_policy_runner]: [step=1] action=[      0.972      -0.998       0.929] obj_uv=[      297.8       296.3] tgt_uv=[      290.1       378.4]
+
+[INFO] [1796897105.266386613] [real_sac_policy_runner]: [step=16] action=[       0.71      -0.984       0.456] obj_uv=[      297.9       296.4] tgt_uv=[      290.3       378.5]
+
+[INFO] [1796897107.676450933] [real_sac_policy_runner]: [step=31] action=[      0.852      -0.753      -0.264] obj_uv=[      261.5       331.4] tgt_uv=[      290.3       378.4]
+
+[INFO] [1796897109.573123638] [real_sac_policy_runner]: [step=46] action=[      0.769      -0.954        0.89] obj_uv=[      258.5       344.7] tgt_uv=[      290.1       378.2]
+
+[INFO] [1796897112.068054306] [real_sac_policy_runner]: [step=61] action=[      -0.64      -0.453       0.958] obj_uv=[      258.1       344.8] tgt_uv=[      290.2       378.3]
+
+[INFO] [1796897114.283236740] [real_sac_policy_runner]: [step=76] action=[      0.193      -0.878       0.918] obj_uv=[      260.7       346.3] tgt_uv=[      290.2       378.3]
+
+[INFO] [1796897116.035222616] [real_sac_policy_runner]: [step=91] action=[       0.28       -0.65       0.893] obj_uv=[      260.6         346] tgt_uv=[      290.3       378.5]
+
+[INFO] [1796897118.487743690] [real_sac_policy_runner]: [step=106] action=[     -0.616       0.806       0.867] obj_uv=[      261.1       346.5] tgt_uv=[      290.1       377.9]
+
+[INFO] [1796897120.664471402] [real_sac_policy_runner]: [step=121] action=[      0.766       -0.45       0.866] obj_uv=[      261.2       346.2] tgt_uv=[      290.2       378.3]
+
+[INFO] [1796897123.234165254] [real_sac_policy_runner]: [step=136] action=[       -0.5       0.277       0.916] obj_uv=[      260.9       346.4] tgt_uv=[      290.4       378.3]
+
+[INFO] [1796897125.570067562] [real_sac_policy_runner]: [step=151] action=[       0.62      -0.751       0.906] obj_uv=[      261.3       346.5] tgt_uv=[      290.2       378.5]
+
+[INFO] [1796897128.476066880] [real_sac_policy_runner]: [step=166] action=[     -0.632       0.575       0.855] obj_uv=[      264.8       349.4] tgt_uv=[      290.3       377.9]
+
+[INFO] [1796897130.679361863] [real_sac_policy_runner]: [step=181] action=[      0.779      -0.587       0.813] obj_uv=[      264.6       349.3] tgt_uv=[      290.2       378.2]
+
+[INFO] [1796897132.766513412] [real_sac_policy_runner]: [step=196] action=[        0.3      -0.673       0.877] obj_uv=[      264.3       349.5] tgt_uv=[      290.4       378.2]
+
+—
