@@ -20,8 +20,62 @@
     - reward 함수 제작 및 ros2 policy 학습
     - config.yaml 수치 수정 근거 제공 기학습된 yolo 및 policy 재학습 없이 목표 달성
     - 기간별 과정, 전체적인 문서 및 오류 로그 기록
+  
+## [ tue_termProject : root 폴더 구조 ] 
 
----
+```text
+tue_termProject/
+├── config.yaml                          # SAC 학습·제어·작업공간 전체 설정
+├── requirements.txt                     # 실행 환경 패키지 목록
+├── runner.py                            # 실물 로봇 통합 실행기 (카메라 + YOLO + 팔 제어 + SAC)
+│
+├── arm_control/                         # 로봇 팔(Feetech 서보) 제어 모듈
+│   ├── hardware_interface.py            # 서보 시리얼 통신 및 관절 변환
+│   ├── joint_controller.py              # ROS 2 관절 제어 노드
+│   └── joints.yaml                      # 서보 ID, 방향, 영점, 각도 제한, 속도 설정
+│
+├── vision_control/                      # 비전(Topcam + YOLO) 실행 모듈
+│   ├── top_camera_publisher.py          # ROS 2 카메라 퍼블리셔 노드
+│   ├── yolo_object_detector.py          # ROS 2 YOLO 추론 노드
+│   ├── vision_common.py                 # 카메라 오픈(CSI/USB) 및 추론 공통 함수
+│   ├── vision.yaml                      # 카메라·클래스·추론 설정
+│   ├── vision_pose_best.pt              # 학습된 YOLO Pose 가중치
+│   └── vision_pose_best.vision.json     # 모델 클래스/입력 규격 메타데이터
+│
+├── vision_train/                        # YOLO 데이터 수집 및 파인튜닝
+│   ├── yolo_dataset_tool.py             # 데이터셋 수집·라벨링 도구
+│   ├── yolo_finetune.py                 # YOLO Pose 학습 스크립트
+│   ├── yolo_pose_live.py                # 실시간 YOLO 테스트 스크립트
+│   ├── yolo11n-pose.pt                  # 사전학습 기본 가중치
+│   ├── requirements-training.txt        # 학습용 패키지 목록
+│   ├── datasets/                        # 수집된 이미지·라벨 데이터셋
+│   ├── runs/                            # YOLO 학습 로그 및 체크포인트
+│   └── week07_vision_control/           # 학습 결과 모델 저장 폴더
+│
+├── week12_sac/                          # SAC 강화학습 환경·학습·평가
+│   ├── env.py                           # MuJoCo 기반 환경 (IK/FK, 접촉 판정)
+│   ├── observation.py                   # 38차원 관측 벡터 생성
+│   ├── reward.py                        # 보상 함수
+│   ├── reward_baseline.py               # 기본 보상 함수 백업
+│   ├── train.py                         # SAC 학습 스크립트
+│   ├── evaluate.py                      # 시뮬레이션 평가 스크립트
+│   ├── inspect_environment.py           # 환경 점검 스크립트
+│   ├── visualization.py                 # 시각화 유틸리티
+│   └── visualize.py                     # 평가 결과 시각화 실행
+│
+├── models/                              # MuJoCo 시뮬레이션 모델
+│   ├── physicai_arm.xml
+│   ├── push_scene.xml
+│   ├── robot.xml
+│   └── assets/                          # 로봇/그리퍼 STL 메쉬 파일들
+│
+├── outputs/                             # SAC 학습 완료 정책
+│   └── policy_best.zip
+│
+└── runs/                                # 실행/학습 결과 로그
+    └── pose/
+```
+
 
 ## [ 작동 되는 명령어 목록 : 순서대로 실행 ] 
 
