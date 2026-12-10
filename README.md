@@ -7,6 +7,7 @@
 * [2026_12_10 : issue #3](https://github.com/CircleSCSE/embedded_class_jetson_ros2/issues/3) / 폴더 구조 단순화 및 환경, 호환성 문제 해결 완료 및 yolo 재학습 완료, config.yaml 수정을 통한 실물 구동 완료
 
 
+* [전체 에러 및 디버깅 로그](https://github.com/CircleSCSE/embedded_class_jetson_ros2/blob/main/error_n_debug_log)
 ## [ 기여 부분 ]
 - **김지윤**
     - 폴더, 파일 전체 구조 통합 및 구축
