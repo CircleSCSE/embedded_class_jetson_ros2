@@ -2,7 +2,7 @@
 
 ## [ 작업 과정 날짜별 기록 : Issue로 기록 ]
 
-* [2026_12_01 : issue #1](https://github.com/CircleSCSE/embedded_class_jetson_ros2/issues/1) / reward 가량 및 policy 학습 완료, AI기반 파이프라인 구축 시도 및 실패
+* [2026_12_01 : issue #1](https://github.com/CircleSCSE/embedded_class_jetson_ros2/issues/1) / reward 개량 및 policy 학습 완료, AI기반 파이프라인 구축 시도 및 실패
 * [2026_12_08 : issue #2](https://github.com/CircleSCSE/embedded_class_jetson_ros2/issues/2) / 폴더 구조 단순화 및 환경, 호환성 문제 해결 시도
 * [2026_12_10 : issue #3](https://github.com/CircleSCSE/embedded_class_jetson_ros2/issues/3) / 폴더 구조 단순화 및 환경, 호환성 문제 해결 완료 및 yolo 재학습 완료, config.yaml 수정을 통한 실물 구동 완료
 
